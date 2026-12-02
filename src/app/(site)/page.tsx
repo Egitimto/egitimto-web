@@ -43,7 +43,7 @@ export default async function Home() {
     .from('news')
     .select('*')
     .eq('is_published', true)
-    .order('published_at', { ascending: false })
+    .order('created_at', { ascending: false })
     .limit(3)
 
   const [{ data: featuredNews }, { data: featuredEvents }] = await Promise.all([

@@ -15,7 +15,7 @@ export default async function HaberlerPage() {
     .from('news')
     .select('*')
     .eq('is_published', true)
-    .order('published_at', { ascending: false })
+    .order('created_at', { ascending: false })
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
