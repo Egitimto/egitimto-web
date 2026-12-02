@@ -12,6 +12,7 @@ const STATIC_ROUTES = [
   '/haberler',
   '/etkinlikler',
   '/projeler',
+  '/code4all',
   '/isbirlikleri',
   '/uygulamalarimiz',
   '/destek-ol',

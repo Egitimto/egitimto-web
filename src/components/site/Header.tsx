@@ -18,6 +18,7 @@ export function Header({ locale }: { locale: Locale }) {
     { href: '/projeler', label: localize('Projeler', 'Projects', locale) },
   ]
   const simpleItems = [
+    { href: '/code4all', label: 'CODE4ALL' },
     { href: '/uygulamalarimiz', label: localize('Uygulamalarımız', 'Our Apps', locale) },
     { href: '/alanlarimiz', label: localize('Alanlarımız', 'Our Focus Areas', locale) },
     { href: '/destek-ol', label: localize('Destek Ol', 'Support Us', locale) },
@@ -34,7 +35,7 @@ export function Header({ locale }: { locale: Locale }) {
           <span className="font-display text-2xl font-bold text-white">Eğitim Teknoloji ve Oyun Derneği</span>
         </Link>
         <div className="flex items-center gap-4 lg:gap-8">
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Ana menü">
+          <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Ana menü">
             <NavDropdown label={localize('EğitimTO', 'EğitimTO', locale)} items={egitimtoItems} />
             <NavDropdown label={localize('Duyurular', 'Announcements', locale)} items={duyurularItems} />
             {simpleItems.map((item) => (
