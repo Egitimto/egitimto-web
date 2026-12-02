@@ -3,13 +3,15 @@
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import type { Locale } from '@/lib/supabase/types'
+import { localize } from '@/lib/i18n/localize'
 
 interface GalleryItem {
   src: string
   caption: string
 }
 
-export function Code4AllGallery({ items }: { items: GalleryItem[] }) {
+export function Code4AllGallery({ items, locale }: { items: GalleryItem[]; locale: Locale }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   // null iken diyalog kapalıdır; büyük görsel yalnızca açıkken render edilir.
   const [index, setIndex] = useState<number | null>(null)
@@ -33,7 +35,7 @@ export function Code4AllGallery({ items }: { items: GalleryItem[] }) {
               type="button"
               onClick={() => open(i)}
               className="group block w-full text-left"
-              aria-label={`Büyüt: ${item.caption}`}
+              aria-label={`${localize('Büyüt', 'Enlarge', locale)}: ${item.caption}`}
             >
               <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-neutral-100">
                 <Image
@@ -71,7 +73,7 @@ export function Code4AllGallery({ items }: { items: GalleryItem[] }) {
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
-          aria-label="Kapat"
+          aria-label={localize('Kapat', 'Close', locale)}
           className="absolute top-4 right-4 rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
         >
           <X className="h-6 w-6" />
@@ -79,7 +81,7 @@ export function Code4AllGallery({ items }: { items: GalleryItem[] }) {
         <button
           type="button"
           onClick={() => step(-1)}
-          aria-label="Önceki fotoğraf"
+          aria-label={localize('Önceki fotoğraf', 'Previous photo', locale)}
           className="absolute top-1/2 left-2 -translate-y-1/2 rounded-full bg-white/15 p-2 text-white hover:bg-white/25 sm:left-4"
         >
           <ChevronLeft className="h-7 w-7" />
@@ -87,7 +89,7 @@ export function Code4AllGallery({ items }: { items: GalleryItem[] }) {
         <button
           type="button"
           onClick={() => step(1)}
-          aria-label="Sonraki fotoğraf"
+          aria-label={localize('Sonraki fotoğraf', 'Next photo', locale)}
           className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full bg-white/15 p-2 text-white hover:bg-white/25 sm:right-4"
         >
           <ChevronRight className="h-7 w-7" />
