@@ -12,5 +12,7 @@ export const CONTACT_INFO = {
   },
   socials: {
     instagram: 'https://www.instagram.com/egitimtoder',
+    facebook: 'https://www.facebook.com/profile.php?id=61596237392085',
+    linkedin: 'https://www.linkedin.com/company/etoder',
   },
 }

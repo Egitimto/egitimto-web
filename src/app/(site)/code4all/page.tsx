@@ -8,6 +8,7 @@ import { localize } from '@/lib/i18n/localize'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Card } from '@/components/ui/Card'
 import { Code4AllGallery } from '@/components/site/Code4AllGallery'
+import { CONTACT_INFO } from '@/content/contact-info'
 import {
   CODE4ALL_ACTIVITIES,
   CODE4ALL_GALLERY,
@@ -226,15 +227,15 @@ export default async function Code4AllPage() {
           {t('Tüm etkinliklerimizi EU Code Week haritasında görün', 'See all our activities on the EU Code Week map')}
         </a>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
-          <a href={CODE4ALL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-dark hover:text-primary">
+          <a href={CONTACT_INFO.socials.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-dark hover:text-primary">
             <FaInstagram className="h-6 w-6" aria-hidden />
             @egitimtoder
           </a>
-          <a href={CODE4ALL_LINKS.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-dark hover:text-primary">
+          <a href={CONTACT_INFO.socials.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-dark hover:text-primary">
             <FaFacebook className="h-6 w-6" aria-hidden />
             Facebook
           </a>
-          <a href={CODE4ALL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-dark hover:text-primary">
+          <a href={CONTACT_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-dark hover:text-primary">
             <FaLinkedin className="h-6 w-6" aria-hidden />
             LinkedIn
           </a>

@@ -20,7 +20,7 @@ const ORGANIZATION_JSON_LD = {
     addressCountry: "TR",
   },
   identifier: `Dernek Kütük No: ${CONTACT_INFO.registryNumber}`,
-  sameAs: [CONTACT_INFO.socials.instagram],
+  sameAs: Object.values(CONTACT_INFO.socials),
 };
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {

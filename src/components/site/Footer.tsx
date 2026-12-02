@@ -1,8 +1,14 @@
 import Link from 'next/link'
-import { FaInstagram } from 'react-icons/fa6'
+import { FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa6'
 import type { Locale } from '@/lib/supabase/types'
 import { localize } from '@/lib/i18n/localize'
 import { CONTACT_INFO } from '@/content/contact-info'
+
+const SOCIAL_LINKS = [
+  { href: CONTACT_INFO.socials.instagram, label: 'Instagram', Icon: FaInstagram },
+  { href: CONTACT_INFO.socials.facebook, label: 'Facebook', Icon: FaFacebook },
+  { href: CONTACT_INFO.socials.linkedin, label: 'LinkedIn', Icon: FaLinkedin },
+]
 
 export function Footer({ locale }: { locale: Locale }) {
   return (
@@ -27,7 +33,6 @@ export function Footer({ locale }: { locale: Locale }) {
             <ul className="space-y-2 text-sm">
               <li>{CONTACT_INFO.address}</li>
               <li>{CONTACT_INFO.email}</li>
-              <li>{CONTACT_INFO.phone}</li>
               <li>{localize('Dernek Kütük No', 'Registry No', locale)}: {CONTACT_INFO.registryNumber}</li>
             </ul>
           </div>
@@ -35,15 +40,21 @@ export function Footer({ locale }: { locale: Locale }) {
             <h3 className="mb-3 font-display font-semibold text-white">
               {localize('Sosyal Medya', 'Social Media', locale)}
             </h3>
-            <a
-              href={CONTACT_INFO.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-neutral-300 hover:text-white"
-            >
-              <FaInstagram className="h-5 w-5" />
-              Instagram
-            </a>
+            <ul className="space-y-2">
+              {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-sm text-neutral-300 hover:text-white"
+                  >
+                    <Icon className="h-5 w-5" />
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         <p className="mt-10 text-sm text-neutral-400">

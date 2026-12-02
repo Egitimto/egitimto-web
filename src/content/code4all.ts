@@ -156,7 +156,4 @@ export const CODE4ALL_RESOURCES: { label_tr: string; label_en: string; file: str
 
 export const CODE4ALL_LINKS = {
   codeWeekMap: 'https://codeweek.eu/events?page=1&year=2026&query=cw26-3980E',
-  instagram: 'https://www.instagram.com/egitimtoder/',
-  facebook: 'https://www.facebook.com/profile.php?id=61596237392085',
-  linkedin: 'https://www.linkedin.com/company/etoder',
 }
