@@ -139,19 +139,102 @@ export const CODE4ALL_PARTNERS: { name: string; name_en?: string; logo?: string 
   { name: 'Ege Üniversitesi', name_en: 'Ege University', logo: `${IMG}/logos/ege-universitesi.png` },
 ]
 
-// file: PDF yüklendiğinde public/files/code4all/ altındaki yol yazılır; null iken düğme "Yakında" görünür.
-export const CODE4ALL_RESOURCES: { label_tr: string; label_en: string; file: string | null }[] = [
+// Küçük PDF'ler public/files/code4all/{tr,en}/ altında. Bee-Bot'un büyük boy (33×48 cm) baskı dosyaları
+// Supabase'in dosya sınırını aştığı ve git deposunu şişireceği için GitHub Release'te durur.
+// Ziyaretçinin diline göre file_tr / file_en verilir; ikisi de null iken düğme "Yakında" görünür.
+const FILES = '/files/code4all'
+const RELEASE = 'https://github.com/Egitimto/egitimto-web/releases/download/code4all-kaynak-paketi'
+const LARGE_PRINT = { note_tr: '33×48 cm baskı dosyası, büyük boyutlu', note_en: '33×48 cm print file, large download' }
+
+export const CODE4ALL_RESOURCES: {
+  label_tr: string
+  label_en: string
+  file_tr: string | null
+  file_en: string | null
+  note_tr?: string
+  note_en?: string
+}[] = [
   {
     label_tr: 'Proje Tanıtımı, Etkinlik Planları ve Ölçme Araçları',
     label_en: 'Project Overview, Activity Plans and Assessment Tools',
-    file: null,
+    file_tr: null,
+    file_en: null,
   },
-  { label_tr: 'İlkokul Bilgisayarsız Kodlama Etkinliği', label_en: 'Primary School Unplugged Coding Activity', file: null },
-  { label_tr: 'Ortaokul Bilgisayarsız Kodlama Etkinliği', label_en: 'Middle School Unplugged Coding Activity', file: null },
-  { label_tr: 'Lise Bilgisayarsız Yapay Zekâ Etkinliği', label_en: 'High School Unplugged AI Activity', file: null },
-  { label_tr: 'VinciBot Öğretmen Rehberi ve Çalışma Sayfaları', label_en: 'VinciBot Teacher Guide and Worksheets', file: null },
-  { label_tr: 'Bee-Bot Öğretmen Kılavuzu', label_en: 'Bee-Bot Teacher Guide', file: null },
-  { label_tr: 'Resource Pack – English Summary', label_en: 'Resource Pack – English Summary', file: null },
+  {
+    label_tr: 'İlkokul Bilgisayarsız Kodlama Etkinliği',
+    label_en: 'Primary School Unplugged Coding Activity',
+    file_tr: `${FILES}/tr/Ilkokul_Bilgisayarsiz_Kodlama_Etkinligi.pdf`,
+    file_en: `${FILES}/en/Primary_Unplugged_Coding_Activity.pdf`,
+  },
+  {
+    label_tr: 'Ortaokul Bilgisayarsız Kodlama Etkinliği',
+    label_en: 'Middle School Unplugged Coding Activity',
+    file_tr: `${FILES}/tr/Ortaokul_Bilgisayarsiz_Kodlama_Etkinligi.pdf`,
+    file_en: `${FILES}/en/Lower_Secondary_Unplugged_Coding_Activity.pdf`,
+  },
+  {
+    label_tr: 'Lise Bilgisayarsız Yapay Zekâ Etkinliği',
+    label_en: 'High School Unplugged AI Activity',
+    file_tr: `${FILES}/tr/Lise_Bilgisayarsiz_Yapay_Zeka_Etkinligi.pdf`,
+    file_en: `${FILES}/en/Upper_Secondary_Unplugged_AI_Literacy_Activity.pdf`,
+  },
+  {
+    label_tr: 'VinciBot Öğretmen Rehberi ve Çalışma Sayfaları',
+    label_en: 'VinciBot Teacher Guide and Worksheets',
+    file_tr: `${FILES}/tr/VinciBot_Ogretmen_Rehberi_ve_Calisma_Sayfalari.pdf`,
+    file_en: `${FILES}/en/VinciBot_Teachers_Guide_and_Worksheets.pdf`,
+  },
+  {
+    label_tr: 'Bee-Bot Öğretmen Kılavuzu',
+    label_en: 'Bee-Bot Teacher Guide',
+    file_tr: `${FILES}/tr/BeeBot_Ogretmen_Kilavuzu_A4.pdf`,
+    file_en: `${FILES}/en/BeeBot_Teachers_Guide_A4.pdf`,
+  },
+  {
+    label_tr: 'Bee-Bot Zemin Karoları',
+    label_en: 'Bee-Bot Floor Tiles',
+    file_tr: `${RELEASE}/1_zemin_karolari.pdf`,
+    file_en: `${RELEASE}/1_floor_tiles.pdf`,
+    ...LARGE_PRINT,
+  },
+  {
+    label_tr: 'Bee-Bot Komut Kartları',
+    label_en: 'Bee-Bot Command Cards',
+    file_tr: `${FILES}/tr/2_komut_kartlari.pdf`,
+    file_en: `${FILES}/en/2_command_cards.pdf`,
+  },
+  {
+    label_tr: 'Bee-Bot Görev Kartları',
+    label_en: 'Bee-Bot Task Cards',
+    file_tr: `${RELEASE}/3_gorev_kartlari.pdf`,
+    file_en: `${RELEASE}/3_task_cards.pdf`,
+    ...LARGE_PRINT,
+  },
+  {
+    label_tr: 'Bee-Bot Komut Dizme Tahtaları',
+    label_en: 'Bee-Bot Command Boards',
+    file_tr: `${RELEASE}/4_komut_dizme_tahtalari.pdf`,
+    file_en: `${RELEASE}/4_command_boards.pdf`,
+    ...LARGE_PRINT,
+  },
+  {
+    label_tr: 'Anne–Kız Bilgisayarsız Kodlama',
+    label_en: 'Mother–Daughter Unplugged Coding',
+    file_tr: `${FILES}/tr/Anne_Kiz_Bilgisayarsiz_Kodlama.pdf`,
+    file_en: `${FILES}/en/Mother_Daughter_Unplugged_Coding.pdf`,
+  },
+  {
+    label_tr: 'Anne–Kız micro:bit Yönergeleri',
+    label_en: 'Mother–Daughter micro:bit Instructions',
+    file_tr: `${FILES}/tr/Anne_Kiz_microbit_Yonergeler.pdf`,
+    file_en: `${FILES}/en/Mother_Daughter_microbit_Instructions.pdf`,
+  },
+  {
+    label_tr: 'Resource Pack – English Summary',
+    label_en: 'Resource Pack – English Summary',
+    file_tr: null,
+    file_en: null,
+  },
 ]
 
 export const CODE4ALL_LINKS = {
