@@ -141,7 +141,7 @@ export const CODE4ALL_PARTNERS: { name: string; name_en?: string; logo?: string 
 
 // Küçük PDF'ler public/files/code4all/{tr,en}/ altında. Bee-Bot'un büyük boy (33×48 cm) baskı dosyaları
 // Supabase'in dosya sınırını aştığı ve git deposunu şişireceği için GitHub Release'te durur.
-// Ziyaretçinin diline göre file_tr / file_en verilir; ikisi de null iken düğme "Yakında" görünür.
+// Ziyaretçinin diline göre file_tr / file_en verilir.
 const FILES = '/files/code4all'
 const RELEASE = 'https://github.com/Egitimto/egitimto-web/releases/download/code4all-kaynak-paketi'
 const LARGE_PRINT = { note_tr: '33×48 cm baskı dosyası, büyük boyutlu', note_en: '33×48 cm print file, large download' }
@@ -149,17 +149,11 @@ const LARGE_PRINT = { note_tr: '33×48 cm baskı dosyası, büyük boyutlu', not
 export const CODE4ALL_RESOURCES: {
   label_tr: string
   label_en: string
-  file_tr: string | null
-  file_en: string | null
+  file_tr: string
+  file_en: string
   note_tr?: string
   note_en?: string
 }[] = [
-  {
-    label_tr: 'Proje Tanıtımı, Etkinlik Planları ve Ölçme Araçları',
-    label_en: 'Project Overview, Activity Plans and Assessment Tools',
-    file_tr: null,
-    file_en: null,
-  },
   {
     label_tr: 'İlkokul Bilgisayarsız Kodlama Etkinliği',
     label_en: 'Primary School Unplugged Coding Activity',
@@ -228,12 +222,6 @@ export const CODE4ALL_RESOURCES: {
     label_en: 'Mother–Daughter micro:bit Instructions',
     file_tr: `${FILES}/tr/Anne_Kiz_microbit_Yonergeler.pdf`,
     file_en: `${FILES}/en/Mother_Daughter_microbit_Instructions.pdf`,
-  },
-  {
-    label_tr: 'Resource Pack – English Summary',
-    label_en: 'Resource Pack – English Summary',
-    file_tr: null,
-    file_en: null,
   },
 ]
 

@@ -190,38 +190,25 @@ export default async function Code4AllPage() {
             )}
           />
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {CODE4ALL_RESOURCES.map((resource) => {
-              const file = locale === 'en' ? resource.file_en : resource.file_tr
-              return (
-                <li key={resource.label_tr}>
-                  {file ? (
-                    <a
-                      href={file}
-                      download
-                      className="gradient-primary flex h-full items-center gap-3 rounded-2xl px-5 py-4 font-semibold text-white shadow-sm hover:opacity-95"
-                    >
-                      <Download className="h-5 w-5 shrink-0" aria-hidden />
-                      <span>
-                        {t(resource.label_tr, resource.label_en)}
-                        {resource.note_tr && (
-                          <span className="block text-xs font-normal opacity-90">
-                            {t(resource.note_tr, resource.note_en ?? '')}
-                          </span>
-                        )}
+            {CODE4ALL_RESOURCES.map((resource) => (
+              <li key={resource.label_tr}>
+                <a
+                  href={t(resource.file_tr, resource.file_en)}
+                  download
+                  className="gradient-primary flex h-full items-center gap-3 rounded-2xl px-5 py-4 font-semibold text-white shadow-sm hover:opacity-95"
+                >
+                  <Download className="h-5 w-5 shrink-0" aria-hidden />
+                  <span>
+                    {t(resource.label_tr, resource.label_en)}
+                    {resource.note_tr && (
+                      <span className="block text-xs font-normal opacity-90">
+                        {t(resource.note_tr, resource.note_en ?? '')}
                       </span>
-                    </a>
-                  ) : (
-                    <span className="flex h-full cursor-not-allowed items-center gap-3 rounded-2xl border border-neutral-300 bg-white px-5 py-4 text-neutral-500">
-                      <Download className="h-5 w-5 shrink-0" aria-hidden />
-                      <span>
-                        {t(resource.label_tr, resource.label_en)}
-                        <span className="block text-xs">{t('Yakında', 'Coming soon')}</span>
-                      </span>
-                    </span>
-                  )}
-                </li>
-              )
-            })}
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
